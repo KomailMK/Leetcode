@@ -9,24 +9,24 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 
 | # | Problem | Difficulty | Language | Key Technique | Time | Space |
 |---|---------|------------|----------|---------------|------|-------|
-| 1 | [Two Sum](0001%20-%2000100/0001-two-sum/) | 🟢 Easy | Python | One-pass hash map | `O(n)` | `O(n)` |
-| 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) | 🟡 Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
-| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | 🟡 Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
-| 4 | [Median of Two Sorted Arrays](0001%20-%2000100/0004-Median%20of%20Two%20Sorted%20Arrays/) | 🔴 Hard | Python | Binary search on partition | `O(log min(m,n))` | `O(1)` |
-| 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | 🟡 Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
-| 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | 🟡 Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
-| 7 | [Reverse Integer](0001%20-%2000100/0007-Reverse%20Integer/) | 🟡 Medium | Python | String reversal, overflow check before conversion | `O(1)` | `O(1)` |
-| 8 | [String to Integer (atoi)](0001%20-%2000100/0008-String%20to%20Integer%20%28atoi%29/) | 🟡 Medium | Python | C-level stripping, 11-digit cap, dict lookup | `O(n)` | `O(n)` |
-| 9 | [Palindrome Number](0001%20-%2000100/0009-Palindrome%20Number/) | 🟢 Easy | Python | String slicing | `O(1)` | `O(1)` |
-| 10 | [Regular Expression Matching](0001%20-%2000100/0010-Regular%20Expression%20Matching/) | 🔴 Hard | C++ | Bit-parallel DP (carry propagation) | `O(\|s\|+\|p\|)` | `O(1)` |
-| 11 | [Container With Most Water](0001%20-%2000100/0011-Container%20with%20most%20water/) | 🟡 Medium | Python | Pruned two pointers | `O(n)` | `O(1)` |
-| 12 | [Integer to Roman](0001%20-%2000100/0012-Integer%20to%20Roman/) | 🟡 Medium | Python | Precomputed lookup tables | `O(1)` | `O(1)` |
-| 13 | [Roman to Integer](0001%20-%2000100/0013-Roman%20to%20Integer/) | 🟢 Easy | Python | Single `lstrip` split + lookup dicts | `O(1)` | `O(1)` |
-| 14 | [Longest Common Prefix](0001%20-%2000100/0014-Longest%20Common%20Prefix/) | 🟢 Easy | Python | Lexicographic min/max comparison | `O(S)` | `O(1)` |
-| 15 | [3Sum](0001%20-%2000100/0015-3Sum/) | 🟡 Medium | Python | Shape partitioning + bitset convolution | `O(n²)` | `O(n)` |
-| 16 | [3Sum Closest](0001%20-%2000100/0016-3Sum%20Closest/) | 🟡 Medium | Python | Bisect trimming + bitset subset-sum DP | `O(n log n + n·V/w)` | `O(V)` |
-| 17 | [Letter Combinations of a Phone Number](0001%20-%2000100/0017-Letter%20Combinations%20of%20a%20Phone%20Number/) | 🟡 Medium | Python | `itertools.product` | `O(4ⁿ·n)` | `O(4ⁿ·n)` |
-| 18 | [4Sum](0001%20-%2000100/0018-4Sum/) | 🟡 Medium | Python | Sweep-line meet-in-the-middle + bisect pruning | `O(n²)` | `O(n²)` |
+| 1 | [Two Sum](0001%20-%2000100/0001-two-sum/) | Easy | Python | One-pass hash map | `O(n)` | `O(n)` |
+| 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) | Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
+| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
+| 4 | [Median of Two Sorted Arrays](0001%20-%2000100/0004-Median%20of%20Two%20Sorted%20Arrays/) | Hard | Python | Binary search on partition | `O(log min(m,n))` | `O(1)` |
+| 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
+| 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
+| 7 | [Reverse Integer](0001%20-%2000100/0007-Reverse%20Integer/) | Medium | Python | String reversal, overflow check before conversion | `O(1)` | `O(1)` |
+| 8 | [String to Integer (atoi)](0001%20-%2000100/0008-String%20to%20Integer%20%28atoi%29/) |   Medium | Python | C-level stripping, 11-digit cap, dict lookup | `O(n)` | `O(n)` |
+| 9 | [Palindrome Number](0001%20-%2000100/0009-Palindrome%20Number/) | Easy | Python | String slicing | `O(1)` | `O(1)` |
+| 10 | [Regular Expression Matching](0001%20-%2000100/0010-Regular%20Expression%20Matching/) | Hard | C++ | Bit-parallel DP (carry propagation) | `O(\|s\|+\|p\|)` | `O(1)` |
+| 11 | [Container With Most Water](0001%20-%2000100/0011-Container%20with%20most%20water/) |    Medium | Python | Pruned two pointers | `O(n)` | `O(1)` |
+| 12 | [Integer to Roman](0001%20-%2000100/0012-Integer%20to%20Roman/) | Medium | Python | Precomputed lookup tables | `O(1)` | `O(1)` |
+| 13 | [Roman to Integer](0001%20-%2000100/0013-Roman%20to%20Integer/) | Easy | Python | Single `lstrip` split + lookup dicts | `O(1)` | `O(1)` |
+| 14 | [Longest Common Prefix](0001%20-%2000100/0014-Longest%20Common%20Prefix/) | Easy | Python | Lexicographic min/max comparison | `O(S)` | `O(1)` |
+| 15 | [3Sum](0001%20-%2000100/0015-3Sum/) | Medium | Python | Shape partitioning + bitset convolution | `O(n²)` | `O(n)` |
+| 16 | [3Sum Closest](0001%20-%2000100/0016-3Sum%20Closest/) | Medium | Python | Bisect trimming + bitset subset-sum DP | `O(n log n + n·V/w)` | `O(V)` |
+| 17 | [Letter Combinations of a Phone Number](0001%20-%2000100/0017-Letter%20Combinations%20of%20a%20Phone%20Number/) | Medium | Python | `itertools.product` | `O(4ⁿ·n)` | `O(4ⁿ·n)` |
+| 18 | [4Sum](0001%20-%2000100/0018-4Sum/) | Medium | Python | Sweep-line meet-in-the-middle + bisect pruning | `O(n²)` | `O(n²)` |
 
 **Summary:** 4 Easy · 12 Medium · 2 Hard
 
