@@ -1,0 +1,69 @@
+# LeetCode Solutions
+
+Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solution has its own README that covers the problem, the approach, a code walkthrough, the complexity, and edge cases.
+
+![Problems Solved](https://img.shields.io/badge/Solved-18-blue)
+![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%2B%2B-informational)
+
+## Problems
+
+| # | Problem | Difficulty | Language | Key Technique | Time | Space |
+|---|---------|------------|----------|---------------|------|-------|
+| 1 | [Two Sum](0001%20-%2000100/0001-two-sum/) | 🟢 Easy | Python | One-pass hash map | `O(n)` | `O(n)` |
+| 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) | 🟡 Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
+| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | 🟡 Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
+| 4 | [Median of Two Sorted Arrays](0001%20-%2000100/0004-Median%20of%20Two%20Sorted%20Arrays/) | 🔴 Hard | Python | Binary search on partition | `O(log min(m,n))` | `O(1)` |
+| 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | 🟡 Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
+| 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | 🟡 Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
+| 7 | [Reverse Integer](0001%20-%2000100/0007-Reverse%20Integer/) | 🟡 Medium | Python | String reversal, overflow check before conversion | `O(1)` | `O(1)` |
+| 8 | [String to Integer (atoi)](0001%20-%2000100/0008-String%20to%20Integer%20%28atoi%29/) | 🟡 Medium | Python | C-level stripping, 11-digit cap, dict lookup | `O(n)` | `O(n)` |
+| 9 | [Palindrome Number](0001%20-%2000100/0009-Palindrome%20Number/) | 🟢 Easy | Python | String slicing | `O(1)` | `O(1)` |
+| 10 | [Regular Expression Matching](0001%20-%2000100/0010-Regular%20Expression%20Matching/) | 🔴 Hard | C++ | Bit-parallel DP (carry propagation) | `O(\|s\|+\|p\|)` | `O(1)` |
+| 11 | [Container With Most Water](0001%20-%2000100/0011-Container%20with%20most%20water/) | 🟡 Medium | Python | Pruned two pointers | `O(n)` | `O(1)` |
+| 12 | [Integer to Roman](0001%20-%2000100/0012-Integer%20to%20Roman/) | 🟡 Medium | Python | Precomputed lookup tables | `O(1)` | `O(1)` |
+| 13 | [Roman to Integer](0001%20-%2000100/0013-Roman%20to%20Integer/) | 🟢 Easy | Python | Single `lstrip` split + lookup dicts | `O(1)` | `O(1)` |
+| 14 | [Longest Common Prefix](0001%20-%2000100/0014-Longest%20Common%20Prefix/) | 🟢 Easy | Python | Lexicographic min/max comparison | `O(S)` | `O(1)` |
+| 15 | [3Sum](0001%20-%2000100/0015-3Sum/) | 🟡 Medium | Python | Shape partitioning + bitset convolution | `O(n²)` | `O(n)` |
+| 16 | [3Sum Closest](0001%20-%2000100/0016-3Sum%20Closest/) | 🟡 Medium | Python | Bisect trimming + bitset subset-sum DP | `O(n log n + n·V/w)` | `O(V)` |
+| 17 | [Letter Combinations of a Phone Number](0001%20-%2000100/0017-Letter%20Combinations%20of%20a%20Phone%20Number/) | 🟡 Medium | Python | `itertools.product` | `O(4ⁿ·n)` | `O(4ⁿ·n)` |
+| 18 | [4Sum](0001%20-%2000100/0018-4Sum/) | 🟡 Medium | Python | Sweep-line meet-in-the-middle + bisect pruning | `O(n²)` | `O(n²)` |
+
+**Summary:** 4 Easy · 12 Medium · 2 Hard
+
+## Repository Structure
+
+```
+.
+├── README.md
+└── 0001 - 00100/
+    ├── 0001-two-sum/
+    │   ├── solution.py
+    │   └── README.md
+    ├── 0002-Add-Two-Numbers/
+    │   ├── solution.py
+    │   └── README.md
+    └── ...
+```
+
+- Problems are grouped into folders of 100 by problem number.
+- Each problem folder is named `<number>-<title>` and contains the solution source (`solution.py` or `solution.cpp`) and a `README.md` that explains it.
+
+## How to Use
+
+1. Open a problem folder from the table above.
+2. Read its `README.md` for the explanation, then the solution file for the code.
+3. To run a solution, paste the `Solution` class into the matching LeetCode editor (**Python3** or **C++**).
+
+## Recurring Optimization Techniques
+
+Several Python solutions use the same CPython performance idioms:
+
+- **Builtins as default arguments** (`_len=len`, `_str=str`): turn global and builtin lookups into faster local-variable lookups.
+- **Import-time lookup tables:** move work out of the function call (e.g. Integer ↔ Roman).
+- **C-level builtins over Python loops:** `str.lstrip`, slicing, `itertools.product`, `set.intersection`, `min`/`max`.
+- **Big integers as bitsets:** perform many set operations with a single shift, AND, or OR (3Sum, 3Sum Closest).
+- **Binary-search pruning:** narrow the candidate ranges before any enumeration (3Sum, 3Sum Closest, 4Sum).
+
+## Disclaimer
+
+Problem descriptions are summarized in my own words. The full problem statements are © [LeetCode](https://leetcode.com) and available through the links in each README.
