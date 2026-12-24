@@ -2,7 +2,7 @@
 
 Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solution has its own README that covers the problem, the approach, a code walkthrough, the complexity, and edge cases.
 
-![Problems Solved](https://img.shields.io/badge/Solved-18-blue)
+![Problems Solved](https://img.shields.io/badge/Solved-26-blue)
 ![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%2B%2B-informational)
 
 ## Problems
@@ -16,10 +16,10 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 | 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
 | 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
 | 7 | [Reverse Integer](0001%20-%2000100/0007-Reverse%20Integer/) | Medium | Python | String reversal, overflow check before conversion | `O(1)` | `O(1)` |
-| 8 | [String to Integer (atoi)](0001%20-%2000100/0008-String%20to%20Integer%20%28atoi%29/) |   Medium | Python | C-level stripping, 11-digit cap, dict lookup | `O(n)` | `O(n)` |
+| 8 | [String to Integer (atoi)](0001%20-%2000100/0008-String%20to%20Integer%20%28atoi%29/) | Medium | Python | C-level stripping, 11-digit cap, dict lookup | `O(n)` | `O(n)` |
 | 9 | [Palindrome Number](0001%20-%2000100/0009-Palindrome%20Number/) | Easy | Python | String slicing | `O(1)` | `O(1)` |
 | 10 | [Regular Expression Matching](0001%20-%2000100/0010-Regular%20Expression%20Matching/) | Hard | C++ | Bit-parallel DP (carry propagation) | `O(\|s\|+\|p\|)` | `O(1)` |
-| 11 | [Container With Most Water](0001%20-%2000100/0011-Container%20with%20most%20water/) |    Medium | Python | Pruned two pointers | `O(n)` | `O(1)` |
+| 11 | [Container With Most Water](0001%20-%2000100/0011-Container%20with%20most%20water/) | Medium | Python | Pruned two pointers | `O(n)` | `O(1)` |
 | 12 | [Integer to Roman](0001%20-%2000100/0012-Integer%20to%20Roman/) | Medium | Python | Precomputed lookup tables | `O(1)` | `O(1)` |
 | 13 | [Roman to Integer](0001%20-%2000100/0013-Roman%20to%20Integer/) | Easy | Python | Single `lstrip` split + lookup dicts | `O(1)` | `O(1)` |
 | 14 | [Longest Common Prefix](0001%20-%2000100/0014-Longest%20Common%20Prefix/) | Easy | Python | Lexicographic min/max comparison | `O(S)` | `O(1)` |
@@ -27,8 +27,16 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 | 16 | [3Sum Closest](0001%20-%2000100/0016-3Sum%20Closest/) | Medium | Python | Bisect trimming + bitset subset-sum DP | `O(n log n + n·V/w)` | `O(V)` |
 | 17 | [Letter Combinations of a Phone Number](0001%20-%2000100/0017-Letter%20Combinations%20of%20a%20Phone%20Number/) | Medium | Python | `itertools.product` | `O(4ⁿ·n)` | `O(4ⁿ·n)` |
 | 18 | [4Sum](0001%20-%2000100/0018-4Sum/) | Medium | Python | Sweep-line meet-in-the-middle + bisect pruning | `O(n²)` | `O(n²)` |
+| 19 | [Remove Nth Node From End of List](0001%20-%2000100/0019-Remove%20Nth%20Node%20From%20End%20of%20List/) | Medium | Python | One-pass two pointers (no dummy node) | `O(L)` | `O(1)` |
+| 20 | [Valid Parentheses](0001%20-%2000100/0020-Valid%20Parentheses/) | Easy | Python | ASCII lookup table + sentinel stack | `O(n)` | `O(n)` |
+| 21 | [Merge Two Sorted Lists](0001%20-%2000100/0021-Merge%20Two%20Sorted%20Lists/) | Easy | Python | Run-boundary in-place splicing | `O(m+n)` | `O(1)` |
+| 22 | [Generate Parentheses](0001%20-%2000100/0022-Generate%20Parentheses/) | Medium | Python | Shared class-level Catalan DP | `O(n·Cₙ)` | `O(n·Cₙ)` |
+| 23 | [Merge k Sorted Lists](0001%20-%2000100/0023-Merge%20k%20Sorted%20Lists/) | Hard | Python | Node collection + C-level Timsort (`attrgetter`) | `O(N log N)` | `O(N)` |
+| 24 | [Swap Nodes in Pairs](0001%20-%2000100/0024-Swap%20Nodes%20in%20Pairs/) | Medium | Python | Look-ahead iterative pair swapping | `O(n)` | `O(1)` |
+| 25 | [Reverse Nodes in k-Group](0001%20-%2000100/0025-Reverse%20Nodes%20in%20k-Group/) | Hard | Python | Optimistic reversal + EAFP partial rollback | `O(n)` | `O(1)` |
+| 26 | [Remove Duplicates from Sorted Array](0001%20-%2000100/0026-Remove%20Duplicates%20from%20Sorted%20Array/) | Easy | Python | Hybrid `dict.fromkeys` / `bisect_right` run jumping | `O(k log n)` | `O(1)` |
 
-**Summary:** 4 Easy · 12 Medium · 2 Hard
+**Summary:** 7 Easy · 15 Medium · 4 Hard
 
 ## Repository Structure
 
@@ -58,11 +66,11 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 
 Several Python solutions use the same CPython performance idioms:
 
-- **Builtins as default arguments** (`_len=len`, `_str=str`): turn global and builtin lookups into faster local-variable lookups.
-- **Import-time lookup tables:** move work out of the function call (e.g. Integer ↔ Roman).
-- **C-level builtins over Python loops:** `str.lstrip`, slicing, `itertools.product`, `set.intersection`, `min`/`max`.
+- **Builtins and bound methods as locals** (`_len=len`, `push = stack.append`, `attrgetter("val")`): turn global, builtin, and attribute lookups into faster local-variable lookups.
+- **Import-time lookup tables & class-level caches:** move work out of the function call (e.g. Integer ↔ Roman, Valid Parentheses ASCII table, Generate Parentheses shared DP).
+- **C-level builtins over Python loops:** `str.lstrip`, slicing, `itertools.product`, `set.intersection`, `dict.fromkeys`, Timsort with `operator.attrgetter`.
 - **Big integers as bitsets:** perform many set operations with a single shift, AND, or OR (3Sum, 3Sum Closest).
-- **Binary-search pruning:** narrow the candidate ranges before any enumeration (3Sum, 3Sum Closest, 4Sum).
+- **Binary-search pruning & run skipping:** narrow candidate ranges or jump across duplicate runs with `bisect` (3Sum, 3Sum Closest, 4Sum, Remove Duplicates).
 
 ## Disclaimer
 
