@@ -2,7 +2,7 @@
 
 Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solution has its own README that covers the problem, the approach, a code walkthrough, the complexity, and edge cases.
 
-![Problems Solved](https://img.shields.io/badge/Solved-26-blue)
+![Problems Solved](https://img.shields.io/badge/Solved-30-blue)
 ![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%2B%2B-informational)
 
 ## Problems
@@ -11,7 +11,7 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 |---|---------|------------|----------|---------------|------|-------|
 | 1 | [Two Sum](0001%20-%2000100/0001-two-sum/) | Easy | Python | One-pass hash map | `O(n)` | `O(n)` |
 | 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) | Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
-| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
+| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | 🟡 Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
 | 4 | [Median of Two Sorted Arrays](0001%20-%2000100/0004-Median%20of%20Two%20Sorted%20Arrays/) | Hard | Python | Binary search on partition | `O(log min(m,n))` | `O(1)` |
 | 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
 | 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
@@ -35,8 +35,12 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 | 24 | [Swap Nodes in Pairs](0001%20-%2000100/0024-Swap%20Nodes%20in%20Pairs/) | Medium | Python | Look-ahead iterative pair swapping | `O(n)` | `O(1)` |
 | 25 | [Reverse Nodes in k-Group](0001%20-%2000100/0025-Reverse%20Nodes%20in%20k-Group/) | Hard | Python | Optimistic reversal + EAFP partial rollback | `O(n)` | `O(1)` |
 | 26 | [Remove Duplicates from Sorted Array](0001%20-%2000100/0026-Remove%20Duplicates%20from%20Sorted%20Array/) | Easy | Python | Hybrid `dict.fromkeys` / `bisect_right` run jumping | `O(k log n)` | `O(1)` |
+| 27 | [Remove Element](0001%20-%2000100/0027-Remove%20Element/) | Easy | Python | Domain early exit + in-place slice comprehension | `O(n)` | `O(n)` |
+| 28 | [Find the Index of the First Occurrence in a String](0001%20-%2000100/0028-Find%20the%20Index%20of%20the%20First%20Occurrence%20in%20a%20String/) | Easy | Python | Direct `staticmethod(str.find)` C-method binding | `O(n·m)` | `O(1)` |
+| 29 | [Divide Two Integers](0001%20-%2000100/0029-Divide%20Two%20Integers/) | Medium | Python | `O(1)` C-level `len(range(...))` progression count | `O(1)` | `O(1)` |
+| 30 | [Substring with Concatenation of All Words](0001%20-%2000100/0030-Substring%20with%20Concatenation%20of%20All%20Words/) | Hard | Python | Multi-fast-path + tail-skipping integer-ID sliding window | `O(n·w)` | `O(u·w + n/w)` |
 
-**Summary:** 7 Easy · 15 Medium · 4 Hard
+**Summary:** 9 Easy · 16 Medium · 5 Hard
 
 ## Repository Structure
 
@@ -66,11 +70,11 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 
 Several Python solutions use the same CPython performance idioms:
 
-- **Builtins and bound methods as locals** (`_len=len`, `push = stack.append`, `attrgetter("val")`): turn global, builtin, and attribute lookups into faster local-variable lookups.
+- **Builtins, bound methods, and C descriptors** (`_len=len`, `push = stack.append`, `staticmethod(str.find)`): turn global/attribute lookups into fast locals or eliminate the Python wrapper frame completely.
 - **Import-time lookup tables & class-level caches:** move work out of the function call (e.g. Integer ↔ Roman, Valid Parentheses ASCII table, Generate Parentheses shared DP).
-- **C-level builtins over Python loops:** `str.lstrip`, slicing, `itertools.product`, `set.intersection`, `dict.fromkeys`, Timsort with `operator.attrgetter`.
+- **C-level builtins over Python loops:** `str.lstrip`, `str.find`, `len(range(...))`, slicing, `itertools.product`, `dict.fromkeys`, Timsort with `operator.attrgetter`.
 - **Big integers as bitsets:** perform many set operations with a single shift, AND, or OR (3Sum, 3Sum Closest).
-- **Binary-search pruning & run skipping:** narrow candidate ranges or jump across duplicate runs with `bisect` (3Sum, 3Sum Closest, 4Sum, Remove Duplicates).
+- **Range clamping, binary-search pruning & run skipping:** narrow candidate ranges or jump across runs via constraints, `find`/`rfind`, and `bisect` (3Sum, 3Sum Closest, 4Sum, Remove Duplicates, Substring Concatenation).
 
 ## Disclaimer
 
