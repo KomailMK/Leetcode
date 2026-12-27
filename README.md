@@ -2,7 +2,7 @@
 
 Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solution has its own README that covers the problem, the approach, a code walkthrough, the complexity, and edge cases.
 
-![Problems Solved](https://img.shields.io/badge/Solved-30-blue)
+![Problems Solved](https://img.shields.io/badge/Solved-35-blue)
 ![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%2B%2B-informational)
 
 ## Problems
@@ -10,8 +10,8 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 | # | Problem | Difficulty | Language | Key Technique | Time | Space |
 |---|---------|------------|----------|---------------|------|-------|
 | 1 | [Two Sum](0001%20-%2000100/0001-two-sum/) | Easy | Python | One-pass hash map | `O(n)` | `O(n)` |
-| 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) | Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
-| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | 🟡 Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
+| 2 | [Add Two Numbers](0001%20-%2000100/0002-Add-Two-Numbers/) |   Medium | Python | In-place linked-list addition, early carry exit | `O(max(m,n))` | `O(1)` |
+| 3 | [Longest Substring Without Repeating Characters](0001%20-%2000100/0003-Longest%20Substring%20Without%20Repeating%20Characters/) | Medium | Python | Sliding window | `O(n·k)` | `O(k)` |
 | 4 | [Median of Two Sorted Arrays](0001%20-%2000100/0004-Median%20of%20Two%20Sorted%20Arrays/) | Hard | Python | Binary search on partition | `O(log min(m,n))` | `O(1)` |
 | 5 | [Longest Palindromic Substring](0001%20-%2000100/0005-Longest%20Palindromic%20Substring/) | Medium | C++ | Manacher's algorithm | `O(n)` | `O(n)` |
 | 6 | [Zigzag Conversion](0001%20-%2000100/0006-Zigzag%20Conversion/) | Medium | Python | Cycle math + `bytearray` slice interleaving | `O(n)` | `O(n)` |
@@ -39,8 +39,13 @@ Optimized solutions to LeetCode problems in **Python 3** and **C++**. Each solut
 | 28 | [Find the Index of the First Occurrence in a String](0001%20-%2000100/0028-Find%20the%20Index%20of%20the%20First%20Occurrence%20in%20a%20String/) | Easy | Python | Direct `staticmethod(str.find)` C-method binding | `O(n·m)` | `O(1)` |
 | 29 | [Divide Two Integers](0001%20-%2000100/0029-Divide%20Two%20Integers/) | Medium | Python | `O(1)` C-level `len(range(...))` progression count | `O(1)` | `O(1)` |
 | 30 | [Substring with Concatenation of All Words](0001%20-%2000100/0030-Substring%20with%20Concatenation%20of%20All%20Words/) | Hard | Python | Multi-fast-path + tail-skipping integer-ID sliding window | `O(n·w)` | `O(u·w + n/w)` |
+| 31 | [Next Permutation](0001%20-%2000100/0031-Next%20Permutation/) | Medium | Python | Tail-swap fast path + pivot scan & slice reversal | `O(n)` | `O(n)` |
+| 32 | [Longest Valid Parentheses](0001%20-%2000100/0032-Longest%20Valid%20Parentheses/) | Hard | Python | Minority-char `split` run compression + register stack | `O(n)` | `O(n)` |
+| 33 | [Search in Rotated Sorted Array](0001%20-%2000100/0033-Search%20in%20Rotated%20Sorted%20Array/) | Medium | Python | Pivot binary search + C-level `bisect_left` | `O(log n)` | `O(1)` |
+| 34 | [Find First and Last Position of Element in Sorted Array](0001%20-%2000100/0034-Find%20First%20and%20Last%20Position%20of%20Element%20in%20Sorted%20Array/)  Medium | Python | Boundary/singleton shortcuts + `bisect_left`/`bisect_right` | `O(log n)` | `O(1)` |
+| 35 | [Search Insert Position](0001%20-%2000100/0035-Search%20Insert%20Position/) | Easy | Python | Local-bound C `bisect_left` | `O(log n)` | `O(1)` |
 
-**Summary:** 9 Easy · 16 Medium · 5 Hard
+**Summary:** 10 Easy · 19 Medium · 6 Hard
 
 ## Repository Structure
 
