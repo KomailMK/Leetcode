@@ -26,7 +26,7 @@ m' · (end − idx − 1) − sum(arr[idx + 1 : end])
 ```
 
 computed in native C via `max`, `index`, and `sum`, jumping `end` straight back to `idx` across thousands of bars at once. Two safeguards guarantee strict **`O(n)` worst-case runtime** even on strictly ascending ramps (`[1, 2, 3, …]`):
-1. A **5-point quartile monotonicity check** aborts jumping immediately on ascending prefixes.
+1. A **5-point quartile monotonicity check** aborts jumping directly on ascending prefixes.
 2. A **linear scan budget (`2.5 · end₀`)** caps total C-scan length before falling back to a single left-to-right running-maximum pass over whatever prefix remains.
 
 ## Code Walkthrough
